@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EthOS Glossary</title>
+    <meta
+      name="description"
+      content="EthOS Glossary – Your ultimate Ethereum OS terminology guide to mastering Web3 and blockchain concepts."
+    />
+
+    <!-- Keywords for SEO -->
+    <meta
+      name="keywords"
+      content="EthOS Glossary, Ethereum OS, blockchain glossary, Web3 terms, crypto dictionary, DeFi definitions, crypto glossary"
+    />
+    <!-- Open Graph (Facebook, LinkedIn, Telegram) -->
+    <meta property="og:title" content="EthOS Glossary" />
+    <meta
+      property="og:description"
+      content="Your ultimate Ethereum OS terminology guide to mastering Web3 and blockchain concepts."
+    />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EthOS Glossary" />
+    <meta
+      name="twitter:description"
+      content="Your ultimate Ethereum OS terminology guide to mastering Web3 and blockchain concepts."
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div
+        class="window-card"
+        role="dialog"
+        aria-label="EthOS Glossary Terminal"
+        id="windowCard"
+      >
+        <header class="window-titlebar">
+          <div class="title">EthOS Glossary Documentation</div>
+          <div class="window-controls">
+            <button id="minWin" title="Minimize">_</button>
+            <button id="closeWin" title="Close">×</button>
+          </div>
+        </header>
+
+        <div class="window-body">
+          <!-- LEFT PANEL -->
+          <aside class="doc-pane">
+            <section class="doc-content">
+              <!-- COMPACT CHART -->
+              <div
+                style="
+                  width: 350px;
+                  background: #0f0f0f;
+                  padding: 10px;
+                  border-radius: 8px;
+                  color: #dbdbdb;
+                  font-family: -apple-system, BlinkMacSystemFont, Trebuchet MS,
+                    Roboto, Ubuntu, sans-serif;
+                "
+              >
+                <select
+                  id="intervalSelector"
+                  style="
+                    margin-bottom: 8px;
+                    width: 100%;
+                    padding: 6px;
+                    background: #121212;
+                    color: #dbdbdb;
+                    border: none;
+                    border-radius: 4px;
+                  "
+                >
+                  <option value="1">1 Minute</option>
+                  <option value="D" selected>1 Day</option>
+                  <option value="M">All</option>
+                </select>
+
+                <div
+                  id="tradingview_chart"
+                  style="width: 100%; height: 150px"
+                ></div>
+              </div>
+
+              <script src="https://s3.tradingview.com/tv.js"></script>
+              <script>
+                let widget = null;
+
+                function createWidget(interval) {
+                  if (widget) {
+                    widget.remove();
+                    widget = null;
+                  }
+
+                  widget = new TradingView.widget({
+                    container_id: "tradingview_chart",
+                    width: "100%",
+                    height: 150,
+                    symbol: "UNISWAP:AIRWETH_D277B8.USD",
+                    interval: interval,
+                    timezone: "Etc/UTC",
+                    theme: "dark",
+                    style: 1,
+                    locale: "en",
+                    chartOnly: true,
+                    hide_side_toolbar: true,
+                    hide_top_toolbar: true,
+                    hide_legend: true,
+                    toolbar_bg: "#0F0F0F",
+                    upColor: "#22ab94",
+                    downColor: "#f7525f",
+                    borderUpColor: "#22ab94",
+                    borderDownColor: "#f7525f",
+                    wickUpColor: "#22ab94",
+                    wickDownColor: "#f7525f",
+                  });
+                }
+
+                // Initial widget with 1 day interval
+                createWidget("D");
+
+                // Change interval on select
+                document
+                  .getElementById("intervalSelector")
+                  .addEventListener("change", (e) => {
+                    const val = e.target.value;
+
+                    if (val === "M") {
+                      // TradingView does not have an 'all' interval, so we set monthly or max timeframe
+                      createWidget("1M");
+                    } else {
+                      createWidget(val);
+                    }
+                  });
+              </script>
+
+              <!-- END COMPACT CHART -->
+              <h3>EthOS Glossary — Easy Web3 Terminal</h3>
+              <p>
+                Quickly explore Ethereum_OS and Web3 terms in a simple terminal
+                interface.
+              </p>
+
+              <p class="muted">Follow Ethereum_OS below to stay connected.</p>
+
+              <!-- Tombol Airdrop Tutorial -->
+              <button class="btn-airdrop" id="btnShowAirdrop">
+                Show Airdrop Tutorial
+              </button>
+
+              <hr />
+
+              <h4>Ethereum_OS Social</h4>
+              <ul class="social-links">
+                <li>
+                  <a
+                    id="link-x"
+                    href="https://x.com/Ethereum_OS"
+                    target="_blank"
+                    rel="noopener"
+                    >Twitter / X</a
+                  >
+                </li>
+                <li>
+                  <a
+                    id="link-telegram"
+                    href="https://t.me/ethosportal"
+                    target="_blank"
+                    rel="noopener"
+                    >Telegram</a
+                  >
+                </li>
+                <li>
+                  <a
+                    id="link-website"
+                    href="https://ethos.vision/"
+                    target="_blank"
+                    rel="noopener"
+                    >Website</a
+                  >
+                </li>
+              </ul>
+
+              <hr />
+              <small class="muted"
+                >Tip: use the terminal on the right to try <code>help</code>,
+                <code>glossary</code>, <code>about</code>.</small
+              >
+            </section>
+          </aside>
+
+          <!-- RIGHT PANEL -->
+          <section class="terminal-pane">
+            <div id="boot-screen" class="boot">
+              <strong>booting EthOS Glossary@ethereum_os...</strong>
+              <div class="sub">
+                Loading modules<span class="dots">...</span>
+              </div>
+            </div>
+
+            <div
+              id="terminal"
+              class="terminal"
+              style="display: none"
+              aria-live="polite"
+            >
+              <div class="term-header">
+                <span class="term-title">glossary-terminal@ethereum_os </span>
+              </div>
+              <div id="output" class="output" tabindex="0"></div>
+              <div class="term-input">
+                <span class="prompt">$</span>
+                <input
+                  id="commandInput"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Type a command (help, glossary, about, clear)"
+                />
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer" role="contentinfo" aria-label="Footer copyright">
+      <div class="container">
+        &copy; 2025 ethereumOS glossary — Developed by @SwordEyz -Emonymous
+        <a
+          href="https://github.com/kaitouoim"
+          target="_blank"
+          rel="noopener noreferrer"
+          >kaitouoim</a
+        >.
+      </div>
+    </footer>
+    <!-- Dock fixed at bottom -->
+    <div id="dock" class="dock" aria-label="Social Dock">
+      <a
+        class="dock-item"
+        href="https://x.com/SwordEyz"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Twitter / X"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+          />
+        </svg>
+      </a>
+      <a
+        class="dock-item"
+        href="https://t.me/KaitouOim"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Telegram"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"
+          />
+        </svg>
+      </a>
+      <a
+        class="dock-item"
+        href="https://github.com/kaitouoim"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="GitHub"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
+          />
+        </svg>
+      </a>
+      <a
+        class="dock-item"
+        href="https://ethereum-os-gridventure.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Play Game"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="12" r="10" />
+          <path
+            d="M12 2a10 10 0 0 1 0 20M2 12h20"
+            stroke="white"
+            stroke-width="2"
+            fill="none"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Glossary popup -->
+    <div
+      id="glossary-popup"
+      class="popup hidden"
+      role="dialog"
+      aria-hidden="true"
+    >
+      <div class="popup-inner">
+        <button id="closePopup" class="close" aria-label="Close glossary popup">
+          ×
+        </button>
+        <h3 id="term-title"></h3>
+        <p id="term-desc"></p>
+      </div>
+    </div>
+
+    <!-- Airdrop Tutorial Popup -->
+    <div
+      id="airdrop-popup"
+      class="popup hidden"
+      role="dialog"
+      aria-hidden="true"
+      aria-labelledby="airdrop-title"
+    >
+      <div class="popup-inner airdrop-inner">
+        <button
+          id="closeAirdrop"
+          class="close"
+          aria-label="Close airdrop tutorial popup"
+        >
+          ×
+        </button>
+        <h3 id="airdrop-title">Ethereum OS Airdrop Quick Guide</h3>
+        <section class="airdrop-tutorial">
+          <h5>Getting Started</h5>
+          <p>Go to the official Ethereum OS website</p>
+          <p>Navigate to the airdrop section</p>
+          <p>
+            Follow
+            <a href="https://x.com/Ethereum_OS" target="_blank" rel="noopener"
+              >@Ethereum_OS on X (Twitter)</a
+            >
+          </p>
+
+          <h5>Code Earning System</h5>
+          <ul>
+            <li>Like posts: 0.25 codes (4 likes = 1 code)</li>
+            <li>Retweet/Comment: 0.5 codes (2 actions = 1 code)</li>
+            <li>Quote tweet with opinion: 1 code</li>
+            <li>Original post mentioning @Ethereum_OS: 2 codes</li>
+          </ul>
+
+          <h5>Best Strategies</h5>
+          <ul>
+            <li>Write detailed x threads about Ethereum OS</li>
+            <li>Create thoughtful original posts about the platform</li>
+            <li>Quote tweet their announcements with your analysis</li>
+            <li>Engage genuinely with their content</li>
+          </ul>
+
+          <h5>Code Redemption</h5>
+          <ul>
+            <li>Create qualifying content and wait for manual review</li>
+            <li>Receive your unique code via DM from the Ethereum OS team</li>
+            <li>Visit the website's airdrop section</li>
+            <li>Enter your ETH address and code</li>
+            <li>Mint your $AIR tokens automatically</li>
+          </ul>
+
+          <h5>Important Requirement</h5>
+          <p>Use the "Say GM!" feature at least once every 48 hours to:</p>
+          <ul>
+            <li>Qualify for bonus rewards on final airdrop day</li>
+            <li>Maintain trading ability for AIR tokens</li>
+            <li>Keep access to GM feature</li>
+          </ul>
+          <p class="muted">
+            Note: Missing the GM requirement removes trading privileges but
+            allows continued AIR farming.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <script src="glossary.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
